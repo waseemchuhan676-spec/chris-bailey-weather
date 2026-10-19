@@ -21,8 +21,15 @@
 <meta property="og:description" content="Follow the Chris Bailey Weather Blog for live Kentucky weather forecasts, Lexington Doppler radar, severe storm alerts, daily meteorological discussions &amp; 7-day outlooks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chris-bailey-weather.vercel.app/">
-<link rel="preload" as="image" href="https://chris-bailey-weather.vercel.app/images/chris-bailey-weather-forecast.webp" type="image/webp" fetchpriority="high">
-    <meta property="og:image" content="https://chris-bailey-weather.vercel.app/images/chris-bailey-weather-forecast.webp">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://api.weather.gov" crossorigin>
+<link rel="dns-prefetch" href="https://api.weather.gov">
+<link rel="preconnect" href="https://api.sunrise-sunset.org">
+<link rel="dns-prefetch" href="https://api.sunrise-sunset.org">
+<link rel="dns-prefetch" href="https://nominatim.openstreetmap.org">
+<link rel="dns-prefetch" href="https://radar.weather.gov">
+<meta property="og:image" content="https://chris-bailey-weather.vercel.app/images/chris-bailey-weather-forecast.webp">
 <meta property="og:image:alt" content="Chris Bailey Weather Blog and Forecast with current conditions">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chris Bailey Weather Blog – Kentucky Radar, Live Forecast &amp; Alerts">
@@ -118,20 +125,63 @@ main section{padding:58px 0}.section-head{display:flex;align-items:end;justify-c
 .article{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}.article h3{font-size:23px;margin:28px 0 8px}.article h3:first-child{margin-top:0}.article p,.article li{color:#42576a}.article ul{padding-left:22px}.article-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.city-links{display:flex;flex-wrap:wrap;gap:10px}.city-links a{background:#edf8ff;border:1px solid var(--line);padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:750;color:#0872a8}
 .notice{font-size:13px;color:var(--muted)}
 footer{background:#061b2f;color:#dbeaf3;padding:42px 0}.footer-grid{display:flex;justify-content:space-between;gap:30px}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.footer-links a{text-decoration:none}.small{font-size:12px;color:#94adbd;max-width:760px}
+.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;padding:0;transition:.2s}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.hamburger-bar{width:20px;height:2px;background:#fff;border-radius:2px;transition:.25s ease-in-out}
+.menu-toggle.open .hamburger-bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open .hamburger-bar:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-toggle.open .hamburger-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-drawer{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(4,21,37,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.15);z-index:99;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateY(-10px);opacity:0;transition:all .25s ease-out;pointer-events:none;max-height:calc(100vh - 80px);overflow-y:auto}
+.mobile-drawer.open{display:block;transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-drawer-inner{padding:18px 20px 24px;max-width:540px;margin:auto}
+.mobile-nav-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#22b8ee;margin-bottom:12px}
+.mobile-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.mobile-nav-links{grid-template-columns:1fr}}
+.mobile-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:14px;font-weight:750;transition:.15s;border:1px solid rgba(255,255,255,.08)}
+.mobile-link:hover,.mobile-link:focus{background:rgba(34,184,238,.2);color:#22b8ee;border-color:rgba(34,184,238,.4)}
+.mobile-link span{font-size:16px}
 @media(max-width:950px){.dashboard,.alert-grid,.content-grid,.article-grid{grid-template-columns:1fr}.features,.tools{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:repeat(4,1fr)}.city-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.wrap{width:calc(100% - 24px)}.nav{display:none}.hero{padding:48px 0}.search-row{flex-direction:column}.hero h1{letter-spacing:-1.6px}.current{gap:12px}.temperature{font-size:48px}.metrics{grid-template-columns:1fr 1fr}.features,.tools,.news,.content-grid,.article-grid{grid-template-columns:1fr}.hourly{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:1fr 1fr}.city-grid{grid-template-columns:1fr 1fr}.footer-grid{display:block}.article{padding:22px}}
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.nav{display:none}.menu-toggle{display:flex}.hero{padding:48px 0}.search-row{flex-direction:column}.hero h1{letter-spacing:-1.6px}.current{gap:12px}.temperature{font-size:48px}.metrics{grid-template-columns:1fr 1fr}.features,.tools,.news,.content-grid,.article-grid{grid-template-columns:1fr}.hourly{grid-template-columns:repeat(2,1fr)}.week{grid-template-columns:1fr 1fr}.city-grid{grid-template-columns:1fr 1fr}.footer-grid{display:block}.article{padding:22px}}
+.ad-slot-wrap{contain:layout;min-height:120px}
+.faq-grid,.city-grid,.info-section{content-visibility:auto;contain-intrinsic-size:300px}
 </style>
 <!-- Monetag Ad Script (Vignette Zone 11998794) -->
 <script>(function(s){s.dataset.zone='11998794',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Adsterra Monetization Script (Social Bar) -->
-<script data-cfasync="false" src="https://bauval.org/14/c053a7872d76c2e4c59d9c53bafaebde"></script>
+<script async data-cfasync="false" src="https://bauval.org/14/c053a7872d76c2e4c59d9c53bafaebde"></script>
 </head>
 <body>
 <a href="#forecast" class="skip-link">Skip to weather forecast</a>
 <header>
 <div class="wrap">
 <div class="top"><div class="logo">⛅ Chris Bailey Weather <span>USA</span></div>
-<nav class="nav" aria-label="Primary navigation"><a href="#forecast">Forecast</a><a href="blog.html">Weather Blog</a><a href="radar.html">Live Radar</a><a href="kentucky-weather.html">Kentucky Weather</a><a href="#alerts">Alerts</a><a href="tools.html">Weather Tools</a><a href="#cities">Cities</a><a href="#faq">FAQ</a></nav></div>
+<nav class="nav" aria-label="Primary navigation"><a href="#forecast">Forecast</a><a href="blog.html">Weather Blog</a><a href="radar.html">Live Radar</a><a href="kentucky-weather.html">Kentucky Weather</a><a href="#alerts">Alerts</a><a href="tools.html">Weather Tools</a><a href="#cities">Cities</a><a href="#faq">FAQ</a></nav>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+  <span class="hamburger-bar"></span>
+  <span class="hamburger-bar"></span>
+  <span class="hamburger-bar"></span>
+</button>
+</div>
+<div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-inner">
+    <div class="mobile-nav-title">Menu Navigation</div>
+    <nav class="mobile-nav-links">
+      <a href="#forecast" class="mobile-link"><span>🌤️</span> Live Forecast</a>
+      <a href="blog.html" class="mobile-link"><span>📖</span> Weather Blog</a>
+      <a href="radar.html" class="mobile-link"><span>📡</span> Live Radar &amp; Doppler</a>
+      <a href="kentucky-weather.html" class="mobile-link"><span>🏇</span> Kentucky Weather Hub</a>
+      <a href="lexington-weather.html" class="mobile-link"><span>📍</span> Lexington, KY</a>
+      <a href="louisville-weather.html" class="mobile-link"><span>📍</span> Louisville, KY</a>
+      <a href="bowling-green-weather.html" class="mobile-link"><span>📍</span> Bowling Green, KY</a>
+      <a href="covington-weather.html" class="mobile-link"><span>📍</span> Covington, KY</a>
+      <a href="#alerts" class="mobile-link"><span>⚠️</span> Severe Alerts</a>
+      <a href="tools.html" class="mobile-link"><span>🧮</span> Weather Tools</a>
+      <a href="#cities" class="mobile-link"><span>🏙️</span> Weather by City</a>
+      <a href="about.html" class="mobile-link"><span>ℹ️</span> About Platform</a>
+      <a href="privacy.html" class="mobile-link"><span>🔒</span> Privacy Policy</a>
+    </nav>
+  </div>
+</div>
 <div class="hero">
 <div class="eyebrow">KENTUCKY &amp; U.S. WEATHER BLOG • LIVE FORECAST • RADAR • ALERTS</div>
 <h1>Chris Bailey Weather Blog &amp; Live Forecast</h1>
@@ -296,17 +346,147 @@ function showError(msg){document.getElementById("searchResult").textContent=msg}
 async function api(url){const r=await fetch(url,{headers:{"Accept":"application/geo+json, application/ld+json"}});if(!r.ok)throw new Error("Weather service returned "+r.status);return r.json()}
 async function getSunTimes(lat,lon){try{const r=await fetch(`https://api.sunrise-sunset.org/json?lat=${lat}&lng=${lon}&formatted=0`);if(!r.ok)throw new Error("Sun data unavailable");const d=await r.json();return d.status==="OK"?{sunrise:d.results.sunrise,sunset:d.results.sunset}:{};}catch{return {}}}
 async function geocode(q){let url="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=us&addressdetails=1&q="+encodeURIComponent(q);let r=await fetch(url,{headers:{"Accept":"application/json"}});if(!r.ok)throw new Error("Location search failed");let data=await r.json();if(!data.length)throw new Error("U.S. location not found. Try City, State or ZIP code.");let x=data[0],a=x.address||{},city=a.city||a.town||a.village||a.municipality||a.county||x.display_name.split(",")[0],stateName=a.state||"",shortState=(a["ISO3166-2-lvl4"]||"").replace("US-","");return{lat:+x.lat,lon:+x.lon,city:stateName?`${city}, ${shortState||stateName}`:city}}
-async function loadWeather(lat,lon,displayName){
-state.lat=lat;state.lon=lon;state.city=displayName||state.city;showError("Loading live weather…");
-const point=await api(`${NWS}/points/${lat.toFixed(4)},${lon.toFixed(4)}`),p=point.properties;state.timeZone=p.timeZone;
-const [hourly,forecast,alerts,sunTimes]=await Promise.all([api(p.forecastHourly),api(p.forecast),api(`${NWS}/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`),getSunTimes(lat,lon)]);
-state.hourly=hourly.properties.periods||[];state.forecast=forecast.properties.periods||[];state.sunrise=sunTimes.sunrise||null;state.sunset=sunTimes.sunset||null;renderCurrent();renderHourly();renderWeekly();renderAlerts(alerts.features||[]);
-document.getElementById("searchResult").textContent="Live weather loaded.";
+function getHighLow(forecast){
+  if(!forecast||!forecast.length)return{high:"—",low:"—"};
+  const f0=forecast[0]||{}, f1=forecast[1]||{};
+  if(f0.isDaytime){
+    return{
+      high:f0.temperature!=null?`${f0.temperature}°`:"—",
+      low:f1.temperature!=null?`${f1.temperature}°`:"—"
+    };
+  }else{
+    return{
+      high:f1.temperature!=null?`${f1.temperature}°`:"—",
+      low:f0.temperature!=null?`${f0.temperature}°`:"—"
+    };
+  }
 }
-function renderCurrent(){const h=state.hourly[0]||{},f=state.forecast[0]||{},next=state.forecast[1]||{};document.getElementById("sunrise").textContent=state.sunrise?localTime(state.sunrise):"—";document.getElementById("sunset").textContent=state.sunset?localTime(state.sunset):"—";document.getElementById("cityName").textContent=state.city;document.getElementById("temp").textContent=fmtF(h.temperature);document.getElementById("tempC").textContent=fmtC(h.temperature);document.getElementById("weatherIcon").textContent=iconFor(h.shortForecast);document.getElementById("condition").textContent=(h.shortForecast||"Current conditions")+(h.apparentTemperature?.value!=null?` • Feels like ${fmtF(h.apparentTemperature.value)}`:"");document.getElementById("highLow").textContent=`${f.temperature??"—"}° / ${next.temperature??"—"}°`;document.getElementById("humidity").textContent=h.relativeHumidity?.value!=null?`${Math.round(h.relativeHumidity.value)}%`:"—";document.getElementById("wind").textContent=`${h.windSpeed||"—"} ${h.windDirection||""}`.trim();document.getElementById("rainChance").textContent=h.probabilityOfPrecipitation?.value!=null?`${h.probabilityOfPrecipitation.value}%`:"—";document.getElementById("rainToday").textContent=h.probabilityOfPrecipitation?.value!=null?`${h.probabilityOfPrecipitation.value}%`:"—";document.getElementById("rainText").textContent=h.detailedForecast||"See the hourly forecast for precipitation details.";document.getElementById("updated").textContent=h.startTime?`Forecast period: ${localTime(h.startTime)}`:"Live NWS forecast";document.getElementById("localTitle").textContent=`${state.city} Weather`;document.getElementById("localText").textContent=h.detailedForecast||`${state.city} local weather forecast. Use hourly weather for short-term planning and the 7-day outlook for upcoming plans.`}
-function renderHourly(){document.getElementById("hourlyForecast").innerHTML=state.hourly.slice(0,12).map((x,i)=>`<div class="hour"><strong>${i===0?"Now":localTime(x.startTime)}</strong><div class="wi">${iconFor(x.shortForecast)}</div><b>${x.temperature}°${x.temperatureUnit}</b><small>${x.probabilityOfPrecipitation?.value??0}% rain</small></div>`).join("")}
-function renderWeekly(){document.getElementById("weeklyForecast").innerHTML=state.forecast.slice(0,7).map(x=>`<div class="day"><b>${dateName(x.startTime)}</b><div class="wi">${iconFor(x.shortForecast)}</div><div class="hi">${x.temperature}°${x.temperatureUnit}</div><div class="lo">${esc(x.name)}</div><small>${x.probabilityOfPrecipitation?.value??0}% rain</small></div>`).join("")}
-function renderAlerts(items){const box=document.getElementById("alertsBox");if(!items.length){box.innerHTML="<p>No active NWS alerts were returned for this location.</p>";return}box.innerHTML=items.slice(0,5).map(a=>`<div style="margin:9px 0"><b>${esc(a.properties.event||"Weather Alert")}</b><br><small>${esc(a.properties.headline||"Active alert")}</small></div>`).join("")}
+
+function parse7DayForecast(periods){
+  if(!periods||!periods.length)return[];
+  const days=[];
+  if(periods[0].isDaytime){
+    for(let i=0;i<7;i++){
+      const dayP=periods[i*2];
+      const nightP=periods[i*2+1];
+      if(!dayP)break;
+      days.push({
+        label:i===0?"Today":dateName(dayP.startTime),
+        icon:iconFor(dayP.shortForecast),
+        high:`${dayP.temperature}°${dayP.temperatureUnit||"F"}`,
+        low:(nightP&&nightP.temperature!=null)?`${nightP.temperature}°${nightP.temperatureUnit||"F"}`:"—",
+        desc:dayP.name,
+        rain:Math.max(dayP.probabilityOfPrecipitation?.value||0,nightP?.probabilityOfPrecipitation?.value||0)
+      });
+    }
+  }else{
+    const ton=periods[0];
+    days.push({
+      label:"Tonight",
+      icon:iconFor(ton.shortForecast),
+      high:"—",
+      low:`${ton.temperature}°${ton.temperatureUnit||"F"}`,
+      desc:"Tonight",
+      rain:ton.probabilityOfPrecipitation?.value||0
+    });
+    for(let i=0;i<6;i++){
+      const dayP=periods[1+i*2];
+      const nightP=periods[2+i*2];
+      if(!dayP)break;
+      days.push({
+        label:dateName(dayP.startTime),
+        icon:iconFor(dayP.shortForecast),
+        high:`${dayP.temperature}°${dayP.temperatureUnit||"F"}`,
+        low:(nightP&&nightP.temperature!=null)?`${nightP.temperature}°${nightP.temperatureUnit||"F"}`:"—",
+        desc:dayP.name,
+        rain:Math.max(dayP.probabilityOfPrecipitation?.value||0,nightP?.probabilityOfPrecipitation?.value||0)
+      });
+    }
+  }
+  return days;
+}
+
+async function loadWeather(lat,lon,displayName){
+  state.lat=lat;state.lon=lon;state.city=displayName||state.city;showError("Loading live weather…");
+  try{
+    const point=await api(`${NWS}/points/${lat.toFixed(4)},${lon.toFixed(4)}`),p=point.properties;state.timeZone=p.timeZone;
+    const results=await Promise.allSettled([
+      api(p.forecastHourly),
+      api(p.forecast),
+      api(`${NWS}/alerts/active?point=${lat.toFixed(4)},${lon.toFixed(4)}`),
+      getSunTimes(lat,lon)
+    ]);
+    const hourlyRes=results[0].status==="fulfilled"?results[0].value:null;
+    const forecastRes=results[1].status==="fulfilled"?results[1].value:null;
+    const alertsRes=results[2].status==="fulfilled"?results[2].value:null;
+    const sunRes=results[3].status==="fulfilled"?results[3].value:{};
+
+    state.hourly=hourlyRes?.properties?.periods||[];
+    state.forecast=forecastRes?.properties?.periods||[];
+    state.sunrise=sunRes?.sunrise||null;
+    state.sunset=sunRes?.sunset||null;
+
+    if(!state.hourly.length&&!state.forecast.length){
+      throw new Error("Live forecast data temporarily unavailable from NWS.");
+    }
+
+    renderCurrent();
+    renderHourly();
+    renderWeekly();
+    renderAlerts(alertsRes?.features||[]);
+    document.getElementById("searchResult").textContent="Live weather loaded.";
+  }catch(err){
+    showError(err.message||"Unable to load weather right now.");
+  }
+}
+
+function renderCurrent(){
+  const h=state.hourly[0]||{},f=state.forecast[0]||{},next=state.forecast[1]||{};
+  const hl=getHighLow(state.forecast);
+  document.getElementById("sunrise").textContent=state.sunrise?localTime(state.sunrise):"—";
+  document.getElementById("sunset").textContent=state.sunset?localTime(state.sunset):"—";
+  document.getElementById("cityName").textContent=state.city;
+  document.getElementById("temp").textContent=fmtF(h.temperature);
+  document.getElementById("tempC").textContent=fmtC(h.temperature);
+  document.getElementById("weatherIcon").textContent=iconFor(h.shortForecast);
+  document.getElementById("condition").textContent=(h.shortForecast||"Current conditions")+(h.apparentTemperature?.value!=null?` • Feels like ${fmtF(h.apparentTemperature.value)}`:"");
+  document.getElementById("highLow").textContent=`${hl.high} / ${hl.low}`;
+  document.getElementById("humidity").textContent=h.relativeHumidity?.value!=null?`${Math.round(h.relativeHumidity.value)}%`:"—";
+  document.getElementById("wind").textContent=`${h.windSpeed||"—"} ${h.windDirection||""}`.trim();
+  document.getElementById("rainChance").textContent=h.probabilityOfPrecipitation?.value!=null?`${h.probabilityOfPrecipitation.value}%`:"—";
+  const rainOutlook=(f.isDaytime?f:next).probabilityOfPrecipitation?.value??(h.probabilityOfPrecipitation?.value??0);
+  document.getElementById("rainToday").textContent=`${rainOutlook}%`;
+  document.getElementById("rainText").textContent=h.detailedForecast||(f.detailedForecast||"See the hourly forecast for precipitation details.");
+  document.getElementById("updated").textContent=h.startTime?`Forecast period: ${localTime(h.startTime)}`:"Live NWS forecast";
+  document.getElementById("localTitle").textContent=`${state.city} Weather`;
+  document.getElementById("localText").textContent=h.detailedForecast||`${state.city} local weather forecast. Use hourly weather for short-term planning and the 7-day outlook for upcoming plans.`;
+}
+
+function renderHourly(){
+  document.getElementById("hourlyForecast").innerHTML=state.hourly.slice(0,12).map((x,i)=>`<div class="hour"><strong>${i===0?"Now":localTime(x.startTime)}</strong><div class="wi">${iconFor(x.shortForecast)}</div><b>${x.temperature}°${x.temperatureUnit}</b><small>${x.probabilityOfPrecipitation?.value??0}% rain</small></div>`).join("");
+}
+
+function renderWeekly(){
+  const days=parse7DayForecast(state.forecast);
+  document.getElementById("weeklyForecast").innerHTML=days.map(d=>`
+    <div class="day">
+      <b>${esc(d.label)}</b>
+      <div class="wi">${d.icon}</div>
+      <div class="hi">${d.high}<span style="font-size:12px;font-weight:600;color:var(--muted);">${d.low!=="—"?" / "+d.low:""}</span></div>
+      <div class="lo">${esc(d.desc)}</div>
+      <small>${d.rain}% rain</small>
+    </div>
+  `).join("");
+}
+
+function renderAlerts(items){
+  const box=document.getElementById("alertsBox");
+  if(!items.length){
+    box.innerHTML="<p>No active NWS alerts were returned for this location.</p>";
+    return;
+  }
+  box.innerHTML=items.slice(0,5).map(a=>`<div style="margin:9px 0"><b>${esc(a.properties.event||"Weather Alert")}</b><br><small>${esc(a.properties.headline||"Active alert")}</small></div>`).join("");
+}
 async function searchWeather(){const q=document.getElementById("location").value.trim();if(!q){showError("Please enter a U.S. city, state or ZIP code.");return}try{history.replaceState({}, "", `${location.pathname}?q=${encodeURIComponent(q)}`);const g=await geocode(q);await loadWeather(g.lat,g.lon,g.city);document.getElementById("forecast").scrollIntoView({behavior:"smooth"})}catch(e){showError(e.message||"Unable to load weather right now.")}}
 async function useLocation(){if(!navigator.geolocation){showError("Location is not supported by this browser.");return}showError("Requesting your location…");navigator.geolocation.getCurrentPosition(async pos=>{try{await loadWeather(pos.coords.latitude,pos.coords.longitude,"Your Location")}catch(e){showError(e.message||"Unable to load weather.")}},()=>showError("Location permission was not granted. Search by city or ZIP instead."))}
 async function refreshWeather(){try{await loadWeather(state.lat,state.lon,state.city)}catch(e){showError(e.message||"Unable to refresh weather.")}}
@@ -406,6 +586,26 @@ locationInput.addEventListener("blur",()=>setTimeout(closeSuggestions,150));
 document.addEventListener("click",e=>{if(!e.target.closest(".search-location-wrap"))closeSuggestions();});
 
 document.querySelectorAll(".city-pill").forEach(b=>b.addEventListener("click",()=>selectCity(b.dataset.city)));
+
+// Mobile Drawer Menu Toggle
+const menuToggle=document.getElementById("menuToggle");
+const mobileDrawer=document.getElementById("mobileDrawer");
+if(menuToggle&&mobileDrawer){
+  menuToggle.addEventListener("click",()=>{
+    const isOpen=mobileDrawer.classList.toggle("open");
+    menuToggle.classList.toggle("open",isOpen);
+    menuToggle.setAttribute("aria-expanded",isOpen);
+    mobileDrawer.setAttribute("aria-hidden",!isOpen);
+  });
+  mobileDrawer.querySelectorAll(".mobile-link").forEach(link=>{
+    link.addEventListener("click",()=>{
+      mobileDrawer.classList.remove("open");
+      menuToggle.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+      mobileDrawer.setAttribute("aria-hidden","true");
+    });
+  });
+}
 
 const queryLocation=new URLSearchParams(location.search).get("q");
 if(queryLocation){document.getElementById("location").value=queryLocation;searchWeather()}else{loadWeather(state.lat,state.lon,state.city).catch(()=>showError("Enter a U.S. city or ZIP code to load live weather."))}

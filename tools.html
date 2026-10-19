@@ -15,6 +15,8 @@
 <meta name="application-name" content="Chris Bailey Weather">
 <meta name="theme-color" content="#071d33">
 <link rel="alternate" hreflang="en-US" href="https://chris-bailey-weather.vercel.app/tools.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <meta property="og:site_name" content="Chris Bailey Weather">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Chris Bailey Weather Tools: Heat, Wind Chill &amp; Dew Point">
@@ -145,13 +147,30 @@ footer{background:#061b2f;color:#dbeaf3;padding:42px 0;margin-top:50px}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
 .footer-links a{text-decoration:none;color:#dbeaf3}.footer-links a:hover{text-decoration:underline}
 .small{font-size:12px;color:#94adbd;max-width:760px}
+.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;padding:0;transition:.2s}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.hamburger-bar{width:20px;height:2px;background:#fff;border-radius:2px;transition:.25s ease-in-out}
+.menu-toggle.open .hamburger-bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open .hamburger-bar:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-toggle.open .hamburger-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-drawer{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(4,21,37,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.15);z-index:99;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateY(-10px);opacity:0;transition:all .25s ease-out;pointer-events:none;max-height:calc(100vh - 80px);overflow-y:auto}
+.mobile-drawer.open{display:block;transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-drawer-inner{padding:18px 20px 24px;max-width:540px;margin:auto}
+.mobile-nav-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#22b8ee;margin-bottom:12px}
+.mobile-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.mobile-nav-links{grid-template-columns:1fr}}
+.mobile-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:14px;font-weight:750;transition:.15s;border:1px solid rgba(255,255,255,.08)}
+.mobile-link:hover,.mobile-link:focus{background:rgba(34,184,238,.2);color:#22b8ee;border-color:rgba(34,184,238,.4)}
+.mobile-link.active{background:rgba(34,184,238,.25);color:#22b8ee;border-color:rgba(34,184,238,.5)}
+.mobile-link span{font-size:16px}
 @media(max-width:850px){.tools-grid{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}}
-@media(max-width:650px){.nav{display:none}.hero{padding:40px 0}.field-row{grid-template-columns:1fr}.footer-grid{display:block}}
+@media(max-width:650px){.nav{display:none}.menu-toggle{display:flex}.hero{padding:40px 0}.field-row{grid-template-columns:1fr}.footer-grid{display:block}}
+.ad-slot-wrap{contain:layout;min-height:120px}
 </style>
 <!-- Monetag Ad Script (Vignette Zone 11998794) -->
 <script>(function(s){s.dataset.zone='11998794',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Adsterra Monetization Script (Social Bar) -->
-<script data-cfasync="false" src="https://bauval.org/14/c053a7872d76c2e4c59d9c53bafaebde"></script>
+<script async data-cfasync="false" src="https://bauval.org/14/c053a7872d76c2e4c59d9c53bafaebde"></script>
 </head>
 <body>
 <a href="#calculators" class="skip-link">Skip to weather tools</a>
@@ -168,6 +187,31 @@ footer{background:#061b2f;color:#dbeaf3;padding:42px 0;margin-top:50px}
 <a href="tools.html" class="active" aria-current="page">Weather Tools</a>
 <a href="#faq">FAQ</a>
 </nav>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+  <span class="hamburger-bar"></span>
+  <span class="hamburger-bar"></span>
+  <span class="hamburger-bar"></span>
+</button>
+</div>
+<div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-inner">
+    <div class="mobile-nav-title">Menu Navigation</div>
+    <nav class="mobile-nav-links">
+      <a href="/" class="mobile-link"><span>🌤️</span> Live Forecast</a>
+      <a href="blog.html" class="mobile-link"><span>📖</span> Weather Blog</a>
+      <a href="radar.html" class="mobile-link"><span>📡</span> Live Radar &amp; Doppler</a>
+      <a href="kentucky-weather.html" class="mobile-link"><span>🏇</span> Kentucky Weather Hub</a>
+      <a href="lexington-weather.html" class="mobile-link"><span>📍</span> Lexington, KY</a>
+      <a href="louisville-weather.html" class="mobile-link"><span>📍</span> Louisville, KY</a>
+      <a href="bowling-green-weather.html" class="mobile-link"><span>📍</span> Bowling Green, KY</a>
+      <a href="covington-weather.html" class="mobile-link"><span>📍</span> Covington, KY</a>
+      <a href="index.html#alerts" class="mobile-link"><span>⚠️</span> Severe Alerts</a>
+      <a href="tools.html" class="mobile-link active"><span>🧮</span> Weather Tools</a>
+      <a href="index.html#cities" class="mobile-link"><span>🏙️</span> Weather by City</a>
+      <a href="about.html" class="mobile-link"><span>ℹ️</span> About Platform</a>
+      <a href="privacy.html" class="mobile-link"><span>🔒</span> Privacy Policy</a>
+    </nav>
+  </div>
 </div>
 <div class="hero">
 <div class="breadcrumbs"><a href="index.html">Home</a> <span>›</span> <span>Weather Tools &amp; Calculators</span></div>
@@ -507,6 +551,25 @@ calculateHeatIndex();
 calculateWindChill();
 calculateDewPoint();
 calculateTempConvert();
+
+const menuToggle=document.getElementById("menuToggle");
+const mobileDrawer=document.getElementById("mobileDrawer");
+if(menuToggle&&mobileDrawer){
+  menuToggle.addEventListener("click",()=>{
+    const isOpen=mobileDrawer.classList.toggle("open");
+    menuToggle.classList.toggle("open",isOpen);
+    menuToggle.setAttribute("aria-expanded",isOpen);
+    mobileDrawer.setAttribute("aria-hidden",!isOpen);
+  });
+  mobileDrawer.querySelectorAll(".mobile-link").forEach(link=>{
+    link.addEventListener("click",()=>{
+      mobileDrawer.classList.remove("open");
+      menuToggle.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+      mobileDrawer.setAttribute("aria-hidden","true");
+    });
+  });
+}
 </script>
 </body>
 </html>

@@ -9,6 +9,12 @@
 <meta name="description" content="Live Covington &amp; Northern Kentucky weather forecast by Chris Bailey Weather. Kenton County current temperature, hourly updates, 7-day outlook, live KILN Doppler radar &amp; NWS severe storm alerts.">
 <meta name="keywords" content="Covington KY weather, Northern Kentucky weather, Cincinnati radar, Covington 7 day forecast, Chris Bailey Northern KY weather, Kenton County weather alerts">
 <link rel="canonical" href="https://chris-bailey-weather.vercel.app/covington-weather.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://api.weather.gov" crossorigin>
+<link rel="dns-prefetch" href="https://api.weather.gov">
+<link rel="preconnect" href="https://radar.weather.gov">
+<link rel="dns-prefetch" href="https://radar.weather.gov">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Chris Bailey Weather">
 <meta name="theme-color" content="#071d33">
@@ -110,12 +116,13 @@ main section{padding:44px 0}
 .metric small{display:block;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.5px}
 .metric b{font-size:17px;font-weight:900;color:var(--navy)}
 
-.hourly,.week{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.hourly{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .hour,.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 8px 24px rgba(5,30,52,.04)}
 .hour strong,.day b{display:block;font-size:14px;color:var(--ink)}
 .hour .wi,.day .wi{font-size:28px;margin:8px 0}
 .hour b{font-size:17px;color:var(--navy)}
-.day .hi{font-size:16px;font-weight:900;color:var(--navy)}
+.day .hi{font-size:15px;font-weight:900;color:var(--navy)}
 .day .lo{font-size:12px;color:var(--muted);margin:2px 0 4px}
 .hour small,.day small{font-size:12px;color:#0878bd;font-weight:700}
 
@@ -134,8 +141,24 @@ main section{padding:44px 0}
 footer{background:#061b2f;color:#dbeaf3;padding:42px 0;margin-top:50px}
 .footer-grid{display:flex;justify-content:space-between;gap:30px}
 .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.footer-links a{text-decoration:none;color:#dbeaf3}
-@media(max-width:950px){.dashboard,.faq-grid{grid-template-columns:1fr}.hourly,.week{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.wrap{width:calc(100% - 24px)}.nav{display:none}.metrics{grid-template-columns:1fr 1fr}.hourly,.week{grid-template-columns:repeat(2,1fr)}.footer-grid{display:block}}
+.menu-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;padding:0;transition:.2s}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.hamburger-bar{width:20px;height:2px;background:#fff;border-radius:2px;transition:.25s ease-in-out}
+.menu-toggle.open .hamburger-bar:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle.open .hamburger-bar:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-toggle.open .hamburger-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-drawer{display:none;position:absolute;top:76px;left:0;right:0;background:rgba(4,21,37,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.15);z-index:99;box-shadow:0 20px 40px rgba(0,0,0,.4);transform:translateY(-10px);opacity:0;transition:all .25s ease-out;pointer-events:none;max-height:calc(100vh - 80px);overflow-y:auto}
+.mobile-drawer.open{display:block;transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-drawer-inner{padding:18px 20px 24px;max-width:540px;margin:auto}
+.mobile-nav-title{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;color:#22b8ee;margin-bottom:12px}
+.mobile-nav-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.mobile-nav-links{grid-template-columns:1fr}}
+.mobile-link{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:14px;font-weight:750;transition:.15s;border:1px solid rgba(255,255,255,.08)}
+.mobile-link:hover,.mobile-link:focus{background:rgba(34,184,238,.2);color:#22b8ee;border-color:rgba(34,184,238,.4)}
+.mobile-link.active{background:rgba(34,184,238,.25);color:#22b8ee;border-color:rgba(34,184,238,.5)}
+.mobile-link span{font-size:16px}
+@media(max-width:950px){.dashboard,.faq-grid{grid-template-columns:1fr}.hourly{grid-template-columns:repeat(3,1fr)}.week{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.nav{display:none}.menu-toggle{display:flex}.metrics{grid-template-columns:1fr 1fr}.hourly,.week{grid-template-columns:repeat(2,1fr)}.footer-grid{display:block}}
 </style>
 </head>
 <body>
@@ -150,6 +173,31 @@ footer{background:#061b2f;color:#dbeaf3;padding:42px 0;margin-top:50px}
       <a href="kentucky-weather.html" class="active">Kentucky Weather</a>
       <a href="tools.html">Weather Tools</a>
     </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </button>
+  </div>
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-nav-title">Menu Navigation</div>
+      <nav class="mobile-nav-links">
+        <a href="/" class="mobile-link"><span>🌤️</span> Live Forecast</a>
+        <a href="blog.html" class="mobile-link"><span>📖</span> Weather Blog</a>
+        <a href="radar.html" class="mobile-link"><span>📡</span> Live Radar &amp; Doppler</a>
+        <a href="kentucky-weather.html" class="mobile-link"><span>🏇</span> Kentucky Weather Hub</a>
+        <a href="lexington-weather.html" class="mobile-link"><span>📍</span> Lexington, KY</a>
+        <a href="louisville-weather.html" class="mobile-link"><span>📍</span> Louisville, KY</a>
+        <a href="bowling-green-weather.html" class="mobile-link"><span>📍</span> Bowling Green, KY</a>
+        <a href="covington-weather.html" class="mobile-link active"><span>📍</span> Covington, KY</a>
+        <a href="/#alerts" class="mobile-link"><span>⚠️</span> Severe Alerts</a>
+        <a href="tools.html" class="mobile-link"><span>🧮</span> Weather Tools</a>
+        <a href="/#cities" class="mobile-link"><span>🏙️</span> Weather by City</a>
+        <a href="about.html" class="mobile-link"><span>ℹ️</span> About Platform</a>
+        <a href="privacy.html" class="mobile-link"><span>🔒</span> Privacy Policy</a>
+      </nav>
+    </div>
   </div>
   <div class="hero">
     <div class="breadcrumbs">
@@ -315,23 +363,88 @@ function dateName(iso){try{return new Intl.DateTimeFormat("en-US",{weekday:"shor
 
 async function api(url){const r=await fetch(url,{headers:{"Accept":"application/geo+json, application/ld+json"}});if(!r.ok)throw new Error("Weather service returned "+r.status);return r.json()}
 
+function getHighLow(forecast){
+  if(!forecast||!forecast.length)return{high:"—",low:"—"};
+  const f0=forecast[0]||{}, f1=forecast[1]||{};
+  if(f0.isDaytime){
+    return{
+      high:f0.temperature!=null?`${f0.temperature}°`:"—",
+      low:f1.temperature!=null?`${f1.temperature}°`:"—"
+    };
+  }else{
+    return{
+      high:f1.temperature!=null?`${f1.temperature}°`:"—",
+      low:f0.temperature!=null?`${f0.temperature}°`:"—"
+    };
+  }
+}
+
+function parse7DayForecast(periods){
+  if(!periods||!periods.length)return[];
+  const days=[];
+  if(periods[0].isDaytime){
+    for(let i=0;i<7;i++){
+      const dayP=periods[i*2];
+      const nightP=periods[i*2+1];
+      if(!dayP)break;
+      days.push({
+        label:i===0?"Today":dateName(dayP.startTime),
+        icon:iconFor(dayP.shortForecast),
+        high:`${dayP.temperature}°${dayP.temperatureUnit||"F"}`,
+        low:(nightP&&nightP.temperature!=null)?`${nightP.temperature}°${nightP.temperatureUnit||"F"}`:"—",
+        desc:dayP.name,
+        rain:Math.max(dayP.probabilityOfPrecipitation?.value||0,nightP?.probabilityOfPrecipitation?.value||0)
+      });
+    }
+  }else{
+    const ton=periods[0];
+    days.push({
+      label:"Tonight",
+      icon:iconFor(ton.shortForecast),
+      high:"—",
+      low:`${ton.temperature}°${ton.temperatureUnit||"F"}`,
+      desc:"Tonight",
+      rain:ton.probabilityOfPrecipitation?.value||0
+    });
+    for(let i=0;i<6;i++){
+      const dayP=periods[1+i*2];
+      const nightP=periods[2+i*2];
+      if(!dayP)break;
+      days.push({
+        label:dateName(dayP.startTime),
+        icon:iconFor(dayP.shortForecast),
+        high:`${dayP.temperature}°${dayP.temperatureUnit||"F"}`,
+        low:(nightP&&nightP.temperature!=null)?`${nightP.temperature}°${nightP.temperatureUnit||"F"}`:"—",
+        desc:dayP.name,
+        rain:Math.max(dayP.probabilityOfPrecipitation?.value||0,nightP?.probabilityOfPrecipitation?.value||0)
+      });
+    }
+  }
+  return days;
+}
+
 async function loadCityWeather(){
   try{
     const point=await api(`${NWS}/points/${CITY_LAT.toFixed(4)},${CITY_LON.toFixed(4)}`),p=point.properties;
-    const [hourly,forecast,alerts]=await Promise.all([
+    const results=await Promise.allSettled([
       api(p.forecastHourly),
       api(p.forecast),
       api(`${NWS}/alerts/active?point=${CITY_LAT.toFixed(4)},${CITY_LON.toFixed(4)}`)
     ]);
-    const hList=hourly.properties.periods||[];
-    const fList=forecast.properties.periods||[];
-    const cur=hList[0]||{}, f0=fList[0]||{}, f1=fList[1]||{};
+    const hourlyRes=results[0].status==="fulfilled"?results[0].value:null;
+    const forecastRes=results[1].status==="fulfilled"?results[1].value:null;
+    const alertsRes=results[2].status==="fulfilled"?results[2].value:null;
+
+    const hList=hourlyRes?.properties?.periods||[];
+    const fList=forecastRes?.properties?.periods||[];
+    const cur=hList[0]||{};
+    const hl=getHighLow(fList);
 
     document.getElementById("temp").textContent=fmtF(cur.temperature);
     document.getElementById("tempC").textContent=fmtC(cur.temperature);
     document.getElementById("weatherIcon").textContent=iconFor(cur.shortForecast);
     document.getElementById("condition").textContent=(cur.shortForecast||"Current Conditions")+(cur.apparentTemperature?.value!=null?` • Feels like ${fmtF(cur.apparentTemperature.value)}`:"");
-    document.getElementById("highLow").textContent=`${f0.temperature??"—"}° / ${f1.temperature??"—"}°`;
+    document.getElementById("highLow").textContent=`${hl.high} / ${hl.low}`;
     document.getElementById("humidity").textContent=cur.relativeHumidity?.value!=null?`${Math.round(cur.relativeHumidity.value)}%`:"—";
     document.getElementById("wind").textContent=`${cur.windSpeed||"—"} ${cur.windDirection||""}`.trim();
     document.getElementById("rainChance").textContent=cur.probabilityOfPrecipitation?.value!=null?`${cur.probabilityOfPrecipitation.value}%`:"—";
@@ -348,19 +461,20 @@ async function loadCityWeather(){
     `).join("");
 
     // 7-day
-    document.getElementById("weeklyForecast").innerHTML=fList.slice(0,6).map(x=>`
+    const days=parse7DayForecast(fList);
+    document.getElementById("weeklyForecast").innerHTML=days.map(d=>`
       <div class="day">
-        <b>${dateName(x.startTime)}</b>
-        <div class="wi">${iconFor(x.shortForecast)}</div>
-        <div class="hi">${x.temperature}°${x.temperatureUnit}</div>
-        <div class="lo">${esc(x.name)}</div>
-        <small>${x.probabilityOfPrecipitation?.value??0}% rain</small>
+        <b>${esc(d.label)}</b>
+        <div class="wi">${d.icon}</div>
+        <div class="hi">${d.high}<span style="font-size:12px;font-weight:600;color:var(--muted);">${d.low!=="—"?" / "+d.low:""}</span></div>
+        <div class="lo">${esc(d.desc)}</div>
+        <small>${d.rain}% rain</small>
       </div>
     `).join("");
 
     // Alerts
     const alertBox=document.getElementById("alertsBox");
-    const items=alerts.features||[];
+    const items=alertsRes?.features||[];
     if(!items.length){
       alertBox.innerHTML='<p style="margin:0;color:#16a34a;font-weight:700;">✅ No active NWS severe alerts for Kenton County right now.</p>';
     }else{
@@ -382,7 +496,27 @@ function refreshCityWeather(){
   loadCityWeather();
 }
 
-window.addEventListener("DOMContentLoaded", loadCityWeather);
+window.addEventListener("DOMContentLoaded", ()=>{
+  loadCityWeather();
+  const menuToggle=document.getElementById("menuToggle");
+  const mobileDrawer=document.getElementById("mobileDrawer");
+  if(menuToggle&&mobileDrawer){
+    menuToggle.addEventListener("click",()=>{
+      const isOpen=mobileDrawer.classList.toggle("open");
+      menuToggle.classList.toggle("open",isOpen);
+      menuToggle.setAttribute("aria-expanded",isOpen);
+      mobileDrawer.setAttribute("aria-hidden",!isOpen);
+    });
+    mobileDrawer.querySelectorAll(".mobile-link").forEach(link=>{
+      link.addEventListener("click",()=>{
+        mobileDrawer.classList.remove("open");
+        menuToggle.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded","false");
+        mobileDrawer.setAttribute("aria-hidden","true");
+      });
+    });
+  }
+});
 </script>
 </body>
 </html>
