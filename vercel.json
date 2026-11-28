@@ -38,6 +38,7 @@
     { "source": "/bowling-green-weather", "destination": "/bowling-green-weather.html" },
     { "source": "/covington-weather", "destination": "/covington-weather.html" },
     { "source": "/kentucky-weather", "destination": "/kentucky-weather.html" },
+    { "source": "/how-much-snow-does-kentucky-get", "destination": "/how-much-snow-does-kentucky-get.html" },
     { "source": "/radar", "destination": "/radar.html" },
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/tools", "destination": "/tools.html" },
