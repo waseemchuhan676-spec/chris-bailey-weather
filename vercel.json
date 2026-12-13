@@ -40,6 +40,8 @@
     { "source": "/kentucky-weather", "destination": "/kentucky-weather.html" },
     { "source": "/how-much-snow-does-kentucky-get", "destination": "/how-much-snow-does-kentucky-get.html" },
     { "source": "/kentucky-ice-storm-power-outage", "destination": "/kentucky-ice-storm-power-outage.html" },
+    { "source": "/how-much-snow-to-close-schools-kentucky", "destination": "/how-much-snow-to-close-schools-kentucky.html" },
+    { "source": "/how-to-prevent-frozen-pipes-kentucky", "destination": "/how-to-prevent-frozen-pipes-kentucky.html" },
     { "source": "/radar", "destination": "/radar.html" },
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/tools", "destination": "/tools.html" },

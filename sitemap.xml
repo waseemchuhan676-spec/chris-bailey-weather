@@ -80,4 +80,14 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://chris-bailey-weather.vercel.app/how-much-snow-to-close-schools-kentucky</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://chris-bailey-weather.vercel.app/how-to-prevent-frozen-pipes-kentucky</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
